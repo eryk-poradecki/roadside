@@ -12,13 +12,13 @@
 ![mypy strict](https://img.shields.io/badge/mypy-strict-2A6DB2)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
-[**Live demo**](https://roadside.eryk-poradecki.dev) · [**Demo video**](docs/roadside-demo.mp4) · [Decisions](docs/adr/) · [AI usage](AI_USAGE.md)
+[**Demo video**](docs/roadside-demo.mp4) · [Decisions](docs/adr/) · [AI usage](AI_USAGE.md)
 
 </div>
 
 Roadside is a roadside assistant for drivers: say what happened, get safety steps at once, AI
-advice fitted to your car and real places nearby, and keep every incident for later. Try the
-[live demo](https://roadside.eryk-poradecki.dev) (notes [below](#live-demo)) or watch the [demo video](docs/roadside-demo.mp4).
+advice fitted to your car and real places nearby, and keep every incident for later. Watch the
+[demo video](docs/roadside-demo.mp4), or [run it yourself](#running-locally): demo mode needs no API key.
 
 
 https://github.com/user-attachments/assets/dab9cf95-f164-45de-a985-ad2756e2a991
@@ -230,19 +230,6 @@ the connection local.
 
 </details>
 
-## Live demo
-
-**<https://roadside.eryk-poradecki.dev>**, available during the review period.
-
-- There is no live model. You pick a demo scenario, its details are filled in for you, and the
-  answers are pre-recorded for it. The app never asks for your location.
-- The three demo vehicles can't be edited or deleted, because the recordings depend on them.
-  Cars you add yourself can.
-- Photo uploads are off; only bundled sample photos can be attached.
-- Everything is held in memory and wiped nightly. It is a shared demo: other visitors can see
-  what you entered until then.
-- It runs on a Raspberry Pi at home and may sometimes be offline.
-
 ## Privacy
 
 Roadside is provider-neutral: live mode works with any OpenAI-compatible provider, whether a
@@ -258,9 +245,9 @@ Claude Code CLI. Whatever you configure is what receives the data below, under i
   address, or your details for the damage report.
 - **Coordinates** go to the Nominatim server (configurable) and to Overpass, not to the model
   provider.
-- **Map tiles** are loaded by your browser directly from OpenStreetMap's tile servers, in the
-  public demo too, so the OpenStreetMap Foundation sees your IP address and the map area you view.
-- **The public demo** sends nothing to any model provider or OSM service: it replays
+- **Map tiles** are loaded by your browser directly from OpenStreetMap's tile servers, in
+  demo mode too, so the OpenStreetMap Foundation sees your IP address and the map area you view.
+- **Demo mode** sends nothing to any model provider or OSM service: it replays
   recordings. Those were made through the **Claude Code CLI** with the model
   **`claude-opus-5-5`**; each recording names its model ([details](AI_USAGE.md)).
 
